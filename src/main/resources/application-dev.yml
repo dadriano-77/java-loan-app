@@ -1,0 +1,9 @@
+server:
+  port: 5002
+  ssl:
+    key-store-type: PKCS12
+    key-store: classpath:dev-certs/keystore.p12
+    key-store-password: admin2255
+    key-alias: mykey
+
+allowed-origins: 

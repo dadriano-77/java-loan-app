@@ -1,0 +1,376 @@
+loanType: Business Loan
+clientType: CORPORATION
+version: 1
+groups:
+  - code: BASIC_DOCS
+    name: Basic Documents
+    slug: basic-documents
+    items:
+      - code: APP_FORM
+        name: Filled-out and signed application form
+        mandatory: true
+        multiUpload: false
+        minFiles: 1
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: VALID_ID
+        name: Clear copy of one (1) valid government-issued ID
+        mandatory: true
+        multiUpload: false
+        minFiles: 1
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: MARRIAGE_CONTRACT
+        name: Marriage contract, if applicable
+        mandatory: false
+        multiUpload: false
+        minFiles: 0
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: BIR_CERT
+        name: Certificate of Registration (BIR)
+        mandatory: true
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: DTI_CERT
+        name: Certificate of Registration (DTI)
+        mandatory: false
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: SEC_CERT
+        name: Certificate of Registration (SEC)
+        mandatory: true
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: FFE_DIS
+        name: Registration with FFEDIS
+        mandatory: false
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: BARANGAY_PERMIT
+        name: Barangay Permit
+        mandatory: false
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: MAYORS_PERMIT
+        name: Mayor’s Permit
+        mandatory: true
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: BASIC_OTHERS
+        name: Others (Basic Documents)
+        mandatory: false
+        multiUpload: true
+        maxFiles: 10
+        acceptedMime: application/pdf,image/*
+
+  - code: PERSONAL_INCOME
+    name: Personal Income Documents
+    slug: personal-income
+    items:
+      - code: ITR_2316
+        name: Latest Income Tax Return (ITR) or BIR Form 2316
+        mandatory: true
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf
+      - code: PAYSLIP_2M
+        name: Latest payslip for the past 2 months
+        mandatory: true
+        multiUpload: true
+        minFiles: 2
+        maxFiles: 10
+        acceptedMime: application/pdf,image/*
+      - code: COE_OR_CONTRACT
+        name: Certificate of Employment (COE) with salary or Employment Contract
+        mandatory: false
+        multiUpload: false
+        maxFiles: 2
+        acceptedMime: application/pdf,image/*
+      - code: SEAFARER_CREW
+        name: Latest crew contract (for seafarers)
+        mandatory: false
+        multiUpload: false
+        maxFiles: 2
+        acceptedMime: application/pdf,image/*
+      - code: REMITTANCE_6M
+        name: Proof of remittance for the past 6 months
+        mandatory: false
+        multiUpload: true
+        maxFiles: 12
+        acceptedMime: application/pdf,image/*
+      - code: BANK_STMTS_6M
+        name: Bank statements or passbook photocopy for the past 6 months
+        mandatory: false
+        multiUpload: true
+        maxFiles: 12
+        acceptedMime: application/pdf,image/*
+      - code: LEASE_CONTRACT
+        name: Lease contract (for rental income)
+        mandatory: false
+        multiUpload: false
+        maxFiles: 2
+        acceptedMime: application/pdf,image/*
+      - code: OTHER_INCOME_PROOF
+        name: Proof of other income
+        mandatory: false
+        multiUpload: true
+        maxFiles: 10
+        acceptedMime: application/pdf,image/*
+
+  - code: BUSINESS_DOCS
+    name: Business Documents
+    slug: business-documents
+    items:
+      - code: FS_3Y
+        name: Audited/Pre-operating Financial Statements (latest 3Y) or latest ITR
+        mandatory: true
+        multiUpload: true
+        maxFiles: 6
+        acceptedMime: application/pdf
+      - code: BUSINESS_PLAN
+        name: Business Plan / Proposal
+        mandatory: false
+        multiUpload: false
+        maxFiles: 2
+        acceptedMime: application/pdf
+      - code: FRANCHISE_AGR
+        name: Photocopy of franchise agreement, if any
+        mandatory: false
+        multiUpload: false
+        maxFiles: 2
+        acceptedMime: application/pdf,image/*
+      - code: COMPANY_PROFILE
+        name: Business background / Company profile
+        mandatory: false
+        multiUpload: false
+        maxFiles: 2
+        acceptedMime: application/pdf
+      - code: PURCHASE_AGR
+        name: Photocopy of purchase agreement
+        mandatory: false
+        multiUpload: false
+        maxFiles: 2
+        acceptedMime: application/pdf,image/*
+      - code: BUSINESS_OTHERS
+        name: Others (Business Documents)
+        mandatory: false
+        multiUpload: true
+        maxFiles: 10
+        acceptedMime: application/pdf,image/*
+
+  - code: PRE_APP
+    name: Other Pre-Application Requirements
+    slug: other-pre-application
+    items:
+      - code: UTILITIES_3M
+        name: Billing statement of utilities for the past 3 months
+        mandatory: false
+        multiUpload: true
+        maxFiles: 6
+        acceptedMime: application/pdf,image/*
+      - code: SOA_REFINANCE_3M
+        name: Statement of Account from current lender for the past 3 months (for refinance)
+        mandatory: false
+        multiUpload: true
+        maxFiles: 6
+        acceptedMime: application/pdf,image/*
+      - code: PRE_APP_OTHERS
+        name: Others (Pre-Application)
+        mandatory: false
+        multiUpload: true
+        maxFiles: 10
+        acceptedMime: application/pdf,image/*
+
+  - code: SECURITY
+    name: Security Documents
+    slug: security-documents
+    items:
+      - code: TCT_CCT
+        name: Photocopy of TCT/CCT
+        mandatory: false
+        multiUpload: true
+        maxFiles: 4
+        acceptedMime: application/pdf,image/*
+      - code: TAX_DECLARATION
+        name: Photocopy of Tax Declaration
+        mandatory: false
+        multiUpload: true
+        maxFiles: 4
+        acceptedMime: application/pdf,image/*
+      - code: VICINITY_MAP
+        name: Location/Vicinity Map
+        mandatory: false
+        multiUpload: true
+        maxFiles: 4
+        acceptedMime: application/pdf,image/*
+      - code: LTO_OR_CR
+        name: LTO OR/CR or Deed of Sale (motor vehicle)
+        mandatory: false
+        multiUpload: true
+        maxFiles: 4
+        acceptedMime: application/pdf,image/*
+      - code: ROPA_RESERVATION
+        name: Reservation/Contract to Sell/Statement of Account (DOA accounts)
+        mandatory: false
+        multiUpload: true
+        maxFiles: 6
+        acceptedMime: application/pdf,image/*
+      - code: SURETY_BASIC
+        name: Basic Documents of Surety
+        mandatory: false
+        multiUpload: true
+        maxFiles: 10
+        acceptedMime: application/pdf,image/*
+      - code: SURETY_INCOME
+        name:  Income Docs of Surety
+        mandatory: false
+        multiUpload: true
+        maxFiles: 10
+        acceptedMime: application/pdf,image/*
+      - code: CONSTRUCTION_FLOOR_PLAN
+        name: Building/Floor plan of proposed improvement
+        mandatory: false
+        multiUpload: true
+        maxFiles: 6
+        acceptedMime: application/pdf,image/*
+      - code: CONSTRUCTION_BOM
+        name: Bill of materials
+        mandatory: false
+        multiUpload: true
+        maxFiles: 6
+        acceptedMime: application/pdf,image/*
+      - code: CONSTRUCTION_SPECS
+        name: Specification of proposed finishes
+        mandatory: false
+        multiUpload: true
+        maxFiles: 6
+        acceptedMime: application/pdf,image/*
+      - code: CONSTRUCTION_PERMIT
+        name: Building permit
+        mandatory: false
+        multiUpload: true
+        maxFiles: 2
+        acceptedMime: application/pdf,image/*
+      - code: REFINANCE_SOA
+        name: SOA from current lender + ORs (past 3 months) — for refinance/takeout
+        mandatory: false
+        multiUpload: true
+        maxFiles: 6
+        acceptedMime: application/pdf,image/*
+      - code: APPRAISAL_FEE
+        name: Appraisal fee (receipt)
+        mandatory: false
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: SECURITY_OTHERS
+        name: Additional security documents (specify)
+        mandatory: false
+        multiUpload: true
+        maxFiles: 10
+        acceptedMime: application/pdf,image/*
+
+  - code: POST_APPROVAL_RE
+    name: Post-Approval (Real Estate Collateral-Backed Loans)
+    slug: post-approval-re
+    items:
+      - code: OWNER_COPY_TCT_CCT
+        name: Owner’s copy of TCT/CCT
+        mandatory: false
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: TAX_CLEARANCE
+        name: Original Tax Clearance
+        mandatory: false
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: TAX_DECL_TRUE_COPY
+        name: Certified true copy of Tax Declaration
+        mandatory: false
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: INSURANCE_POLICIES
+        name: Insurance policy/ies (for properties with improvements)
+        mandatory: false
+        multiUpload: true
+        maxFiles: 5
+        acceptedMime: application/pdf,image/*
+      - code: MASTER_DEED
+        name: Master Deed of Declaration (condominium)
+        mandatory: false
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: RPT_RECEIPT
+        name: Photocopy of latest full year Real Estate Tax Receipt (RER/RTR)
+        mandatory: false
+        multiUpload: false
+        maxFiles: 2
+        acceptedMime: application/pdf,image/*
+      - code: PRICE_QUOTATION
+        name: Price quotation of the property (for appraisal)
+        mandatory: false
+        multiUpload: false
+        maxFiles: 2
+        acceptedMime: application/pdf,image/*
+      - code: AFFIDAVIT_CONSENT_HOME
+        name: Affidavit of Consent to Mortgage Family Home
+        mandatory: false
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: POST_APPROVAL_RE_OTHERS
+        name: Others (Post-Approval RE)
+        mandatory: false
+        multiUpload: true
+        maxFiles: 10
+        acceptedMime: application/pdf,image/*
+
+  - code: POST_APPROVAL_OTHER
+    name: Other Post-Approval Requirements
+    slug: post-approval-other
+    items:
+      - code: GIS
+        name: General Information Sheet (GIS), if applicable
+        mandatory: false
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf
+      - code: SPA
+        name: Special Power of Attorney, if applicable
+        mandatory: false
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: COO_MOVABLE
+        name: Certificate of Ownership for movable property (e.g., motor vehicles)
+        mandatory: false
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*
+      - code: POST_APPROVAL_OTHER_OTHERS
+        name: Others (Other Post-Approval)
+        mandatory: false
+        multiUpload: true
+        maxFiles: 10
+        acceptedMime: application/pdf,image/*
+  - code: BIR_ZONAL
+    name: BIR Zonal Requirements
+    slug: bir-zonal-req
+    items:
+      - code: BIR_ZE
+        name: BIR Zonal Evaluation
+        mandatory: true
+        multiUpload: false
+        maxFiles: 1
+        acceptedMime: application/pdf,image/*

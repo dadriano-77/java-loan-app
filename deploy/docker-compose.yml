@@ -1,0 +1,53 @@
+version: '3'
+
+services:
+
+  caddy:
+    image: caddy:latest
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    environment:
+      - CERTDOMAIN=${CERTDOMAIN}
+      - PORT=5002
+    depends_on:
+      - app
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+    restart: on-failure
+
+  app:
+    build:
+      context: ./backend
+    ports:
+      - "5002:5002"
+    environment:
+      - BASE_URL=${BASE_URL}
+      - AUTH_SERVER=${AUTH_SERVER}
+      - JDBC_HRIS_DATABASE_URL=${JDBC_HRIS_DATABASE_URL}
+      - JDBC_LOANS_DATABASE_URL=${JDBC_LOANS_DATABASE_URL}
+      - JDBC_DATABASE_USERNAME=${JDBC_DATABASE_USERNAME}
+      - JDBC_DATABASE_PASSWORD=${JDBC_DATABASE_PASSWORD}
+      - REDIRECT_URI=${REDIRECT_URI}
+      - CLIENT_ID=${CLIENT_ID}
+      - CLIENT_SECRET=${CLIENT_SECRET}
+      - ATTACHMENT_URL_ENCRYPTION_KEY=${ATTACHMENT_URL_ENCRYPTION_KEY}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - LOAN_ATTACHMENT_BUCKET=${LOAN_ATTACHMENT_BUCKET}
+      - CLIENT_SERVICE_URL=${CLIENT_SERVICE_URL}
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+    restart: on-failure
+
+volumes:
+  caddy_data:
+  caddy_config:
